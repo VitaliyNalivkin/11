@@ -1,0 +1,22 @@
+[package]
+name = "jarvis"
+version = "1.0.0"
+edition = "2021"
+description = "J.A.R.V.I.S HUD with Liquid Glass (Rust, egui)"
+
+[dependencies]
+eframe = "0.29"
+raw-window-handle = "0.6"
+sysinfo = "0.32"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_UI_Controls"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
